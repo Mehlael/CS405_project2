@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { MeshStandardNodeMaterial } from 'three/webgpu';
 import {
   Fn,
-  positionLocal,
+  positionGeometry,
   normalWorld,
   positionWorld,
   cameraPosition,
@@ -12,8 +12,11 @@ import {
   atan,
   vec2,
   texture,
-  mix,
-  step,
+  fract,
+  abs,
+  select,
+  dFdx,
+  dFdy,
   dot,
   max,
   pow,
@@ -31,15 +34,22 @@ export function createTargetPlanet(scene, textures, sunDirection) {
 
   const sunDirVec = sunDirection.clone().normalize();
 
-  const samplePlanetSpherical = Fn(([tex]) => {
-    const dir = normalize(positionLocal);
-    const v = asin(clamp(dir.y, -1.0, 1.0)).div(Math.PI).add(0.5);
-    const uPrimary = atan(dir.z, dir.x).div(Math.PI * 2.0).add(0.5);
-    const uShifted = atan(dir.z.negate(), dir.x.negate()).div(Math.PI * 2.0);
-    const samplePrimary = texture(tex, vec2(uPrimary, v));
-    const sampleShifted = texture(tex, vec2(uShifted, v));
-    return mix(sampleShifted, samplePrimary, step(0.0, dir.x));
-  });
+  const sphUV = (d) => vec2(
+    atan(d.z, d.x).div(Math.PI * 2.0).add(0.5),
+    asin(clamp(d.y, -1.0, 1.0)).div(Math.PI).add(0.5)
+  );
+
+  function wrapped(tex, st) {
+    const st2 = vec2(fract(st.x.add(0.5)), st.y);
+    const pick = (deriv) => select(
+      abs(deriv(st).x).lessThan(abs(deriv(st2).x)),
+      deriv(st),
+      deriv(st2)
+    );
+    return texture(tex, st).grad(pick(dFdx), pick(dFdy));
+  }
+
+  const planetUV = sphUV(normalize(positionGeometry));
 
   const atmosphereGlow = Fn(() => {
     const viewDir = normalize(cameraPosition.sub(positionWorld));
@@ -52,8 +62,8 @@ export function createTargetPlanet(scene, textures, sunDirection) {
   const material = new MeshStandardNodeMaterial({
     metalness: 0.05
   });
-  material.colorNode = samplePlanetSpherical(textures.planetEquirect).rgb;
-  material.roughnessNode = samplePlanetSpherical(textures.planetRoughness).r;
+  material.colorNode = wrapped(textures.planetEquirect, planetUV).rgb;
+  material.roughnessNode = wrapped(textures.planetRoughness, planetUV).r;
   material.emissiveNode = atmosphereGlow();
 
   const mesh = new THREE.Mesh(geometry, material);
