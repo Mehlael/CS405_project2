@@ -10,11 +10,11 @@ https://github.com/user-attachments/assets/5a0adae7-d6f3-40ba-91e2-f2e5df035a46
 
 | Gameplay & Bloom | Seamless Planet Terminator |
 | :---: | :---: |
-| ![Chase Gameplay](screenshots/02_gameplay_chase_bloom.jpg) | ![Planet Shader](screenshots/04_planet_day_night_no_seam.jpg) |
+| ![Chase Gameplay](screenshots/02_gameplay_chase_bloom.png) | ![Planet Shader](screenshots/04_planet_day_night_no_seam.png) |
 
 | Start Screen & HUD | God Mode & Dynamic Shadows |
 | :---: | :---: |
-| ![Start Screen](screenshots/01_start_screen.png) | ![God Mode](screenshots/06_god_mode_ship_shadows.jpg) |
+| ![Start Screen](screenshots/01_start_screen.png) | ![God Mode](screenshots/06_god_mode_ship_shadows.png) |
 
 ---
 
