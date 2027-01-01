@@ -83,17 +83,3 @@ Open the local URL printed by Vite in your browser
 | `public/textures/sky_nebula.png`, `fx_laser_alpha.png`                                                | Self-authored procedurally via Python + NumPy for this project            | CC0 / Original |
 | `three@0.187.0` (`three/webgpu`, `three/tsl`, `BloomNode.js`)                                         | npm (`three`)                                                             | MIT            |
 | `vite`                                                                                                | npm (`vite`)                                                              | MIT            |
-
----
-
-## Reused Code
-
-The object-space spherical mapping (`sphUV`) and explicit-derivative seam fix in `src/entities/Planet.js` were adapted from the CS405 Week 9 race game and Lab 7. All other scene setup, TSL shaders, de Casteljau Bézier evaluation, camera rig, collision tests, instancing, and game loop were authored directly for this project using Three.js `0.187.0` and `BloomNode.js`.
-
----
-
-## AI Use
-
-- **Tools used:** Gemini
-- **What was asked:** Assistance with Three.js `0.187.0` WebGPURenderer + TSL API syntax and debugging the equirectangular planet mipmap seam and camera curve continuity
-- **What was kept:** Modular ES codebase structure, TSL material node setup, and de Casteljau `C¹` Bézier camera helper structure
