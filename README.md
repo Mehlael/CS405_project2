@@ -4,6 +4,20 @@
 
 ---
 
+Real-time 3D arcade space racer built from scratch with **Three.js (WebGPU + TSL)**, procedural PBR textures, single-draw-call GPU instancing, $C^1$-continuous de Casteljau Bézier cameras, and frame-rate-independent swept collision physics.
+
+https://github.com/user-attachments/assets/5a0adae7-d6f3-40ba-91e2-f2e5df035a46
+
+| Gameplay & Bloom | Seamless Planet Terminator |
+| :---: | :---: |
+| ![Chase Gameplay](screenshots/02_gameplay_chase_bloom.jpg) | ![Planet Shader](screenshots/04_planet_day_night_no_seam.jpg) |
+
+| Start Screen & HUD | God Mode & Dynamic Shadows |
+| :---: | :---: |
+| ![Start Screen](screenshots/01_start_screen.png) | ![God Mode](screenshots/06_god_mode_ship_shadows.jpg) |
+
+---
+
 ## How to Run
 
 **Prerequisites:** Node.js and a modern browser
