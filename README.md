@@ -1,6 +1,4 @@
-# CS405 Project 2 — Space Racer
-
-**GitHub Repository:** https://github.com/Mehlael/CS405_project2
+# Space Racer — 3D WebGPU Game
 
 ---
 
@@ -69,7 +67,7 @@ Open the local URL printed by Vite in your browser
 | **S3** | Star light source + PBR metallic–roughness materials + day/night planet boundary                                                                | `src/scene/EnvironmentSetup.js` → `setupEnvironment` (`starMesh`, `coronaMesh`, `sunLight`); `src/entities/Planet.js` → `createTargetPlanet` (`atmosphereGlow`)                                                                                       | Bright star in the upper-right sky illuminating the ship, asteroids, and the planet with a sharp day/night terminator and lit atmospheric rim                                                                |
 | **S4** | God Mode free camera with paused game clock (`gameDt = 0`) and cubic Bézier return                                                              | `src/game/SpaceRacerGame.js` → `handleKeyPress`, `tick`; `src/cameras/CameraRig.js` → `enterGodMode`, `exitGodMode`, `update`                                                                                                                         | Pressing `G` freezes ship, asteroids, lasers, score, and timers while allowing free mouse-look + `WASD`/`QE`/`Shift` flight; pressing `G` again smoothly returns along a cubic Bézier curve and resumes play |
 
-### Section 3.3 Further Techniques (4 Implemented)
+### Rendering & Performance Optimizations
 
 | Technique                      | Code Location                                                                                                                                                                                                           | Where It Shows in the Game                                                                                                                                                |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
